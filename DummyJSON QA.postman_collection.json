@@ -1,0 +1,205 @@
+{
+  "info": {
+    "_postman_id": "51be284a-0834-4397-84e0-931c23ff2699",
+    "name": "DummyJSON QA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60980157",
+    "_collection_link": "https://go.postman.co/collection/60980157-51be284a-0834-4397-84e0-931c23ff2699?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "ТС-01",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "",
+              "if (pm.response.code === 201 && pm.response.headers.get(\"Content-Type\")?.includes(\"application/json\")) {",
+              "  const data = pm.response.json();",
+              "",
+              "  pm.test(\"Product fields present\", () => {",
+              "    pm.expect(data).to.have.property(\"id\");",
+              "    pm.expect(data.id).to.be.a(\"number\");",
+              "    if (Object.prototype.hasOwnProperty.call(data, \"title\")) {",
+              "      pm.expect(data.title).to.be.a(\"string\");",
+              "    }",
+              "  });",
+              "",
+              "  pm.environment.set(\"productId\", String(data.id));",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Test product\",\r\n  \"price\": 19.99,\r\n  \"category\": \"beauty\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://dummyjson.com/products/add",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ТС-02",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "",
+              "const data = pm.response.json();",
+              "pm.test(\"Product contract valid\", () => {",
+              "  pm.expect(data.id).to.eql(1);",
+              "  pm.expect(data.title).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(data.price).to.be.a(\"number\");",
+              "  pm.expect(data.category).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://dummyjson.com/products/1",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ТС-03",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "",
+              "const data = pm.response.json();",
+              "pm.test(\"Title updated\", () => {",
+              "  pm.expect(data.title).to.eql(\"Updated title\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Updated title\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://dummyjson.com/products/1",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ТС-04",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "",
+              "const data = pm.response.json();",
+              "pm.test(\"isDeleted flag is true\", () => {",
+              "  pm.expect(data.isDeleted).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://dummyjson.com/products/1",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
